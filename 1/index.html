@@ -3,33 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>猜數字遊戲</title>
+    <title>番茄鐘計時器</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <h1>🎯 猜數字遊戲</h1>
+<div class="container">
 
-        <p>我已經想好一個 1 ~ 100 的數字！</p>
+    <h1>🍅 番茄鐘計時器</h1>
 
-        <input
-            type="number"
-            id="guessInput"
-            placeholder="請輸入數字"
-            min="1"
-            max="100"
-        >
+    <div class="mode" id="modeText">專注時間</div>
 
-        <button id="guessBtn">猜看看</button>
+    <div class="timer" id="timer">25:00</div>
 
-        <div id="message">開始猜吧！</div>
-
-        <div id="count">猜測次數：0</div>
-
-        <button id="restartBtn">重新開始</button>
+    <div class="buttons">
+        <button id="startBtn">開始</button>
+        <button id="pauseBtn">暫停</button>
+        <button id="resetBtn">重設</button>
     </div>
 
-    <script src="script.js"></script>
+</div>
+
+<audio id="alarm" src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3"></audio>
+
+<script src="script.js"></script>
 </body>
 </html>
