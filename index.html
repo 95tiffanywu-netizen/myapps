@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>應用程式入口首頁</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Noto Sans TC',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a,
+        #7c3aed
+    );
+    overflow:hidden;
+}
+
+.bg-animation{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.bg-animation span{
+    position:absolute;
+    display:block;
+    width:20px;
+    height:20px;
+    background:rgba(255,255,255,.1);
+    animation:float 25s linear infinite;
+    border-radius:50%;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) scale(0);
+    }
+    to{
+        transform:translateY(-120vh) scale(2);
+    }
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    width:90%;
+    max-width:1400px;
+    text-align:center;
+}
+
+.title{
+    color:white;
+    font-size:3rem;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.subtitle{
+    color:rgba(255,255,255,.8);
+    margin-bottom:60px;
+    font-size:1.1rem;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+.card{
+    position:relative;
+    text-decoration:none;
+    color:white;
+    padding:40px 30px;
+    border-radius:28px;
+
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:.4s ease;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:-50%;
+    left:-50%;
+    width:200%;
+    height:200%;
+    background:
+    linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,.15),
+        transparent
+    );
+    transform:rotate(25deg);
+    transition:.8s;
+}
+
+.card:hover::before{
+    left:100%;
+}
+
+.card:hover{
+    transform:
+        translateY(-15px)
+        scale(1.03);
+
+    box-shadow:
+        0 25px 50px rgba(0,0,0,.35),
+        0 0 40px rgba(255,255,255,.15);
+}
+
+.icon{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.card h2{
+    margin-bottom:15px;
+    font-size:1.8rem;
+}
+
+.card p{
+    color:rgba(255,255,255,.75);
+    line-height:1.8;
+}
+
+.btn{
+    margin-top:25px;
+    display:inline-block;
+    padding:12px 25px;
+    border-radius:50px;
+
+    background:linear-gradient(
+        135deg,
+        #38bdf8,
+        #8b5cf6
+    );
+
+    color:white;
+    font-weight:600;
+    transition:.3s;
+}
+
+.card:hover .btn{
+    transform:scale(1.08);
+}
+
+.app1{
+    border-top:4px solid #38bdf8;
+}
+
+.app2{
+    border-top:4px solid #22c55e;
+}
+
+.app3{
+    border-top:4px solid #f59e0b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-animation">
+    <span style="left:10%;animation-delay:0s"></span>
+    <span style="left:30%;animation-delay:5s"></span>
+    <span style="left:50%;animation-delay:8s"></span>
+    <span style="left:70%;animation-delay:12s"></span>
+    <span style="left:90%;animation-delay:15s"></span>
+</div>
+
+<div class="container">
+
+    <h1 class="title">智慧應用平台</h1>
+
+    <p class="subtitle">
+        選擇您要進入的系統
+    </p>
+
+    <div class="cards">
+
+        <a href="/app1" class="card app1">
+            <div class="icon">📊</div>
+            <h2>營運儀表板</h2>
+            <p>
+                查看即時數據、報表分析與營運資訊。
+            </p>
+            <div class="btn">立即進入</div>
+        </a>
+
+        <a href="/app2" class="card app2">
+            <div class="icon">👥</div>
+            <h2>客戶管理系統</h2>
+            <p>
+                管理客戶資料、追蹤互動紀錄與商機。
+            </p>
+            <div class="btn">立即進入</div>
+        </a>
+
+        <a href="/app3" class="card app3">
+            <div class="icon">⚙️</div>
+            <h2>後台管理中心</h2>
+            <p>
+                系統設定、權限管理與平台維護。
+            </p>
+            <div class="btn">立即進入</div>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
