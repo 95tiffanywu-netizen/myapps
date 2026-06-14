@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猜數字遊戲</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎯 猜數字遊戲</h1>
+
+        <p>我已經想好一個 1 ~ 100 的數字！</p>
+
+        <input
+            type="number"
+            id="guessInput"
+            placeholder="請輸入數字"
+            min="1"
+            max="100"
+        >
+
+        <button id="guessBtn">猜看看</button>
+
+        <div id="message">開始猜吧！</div>
+
+        <div id="count">猜測次數：0</div>
+
+        <button id="restartBtn">重新開始</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
