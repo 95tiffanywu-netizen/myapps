@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>猜數字遊戲</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Microsoft JhengHei",sans-serif;
+    background:linear-gradient(135deg,#74ebd5,#9face6);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:320px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    font-size:18px;
+    margin:10px 0;
+    border:2px solid #ccc;
+    border-radius:8px;
+    text-align:center;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+#guessBtn{
+    background:#4CAF50;
+    color:white;
+}
+
+#guessBtn:hover{
+    background:#45a049;
+}
+
+#restartBtn{
+    background:#ff9800;
+    color:white;
+}
+
+#restartBtn:hover{
+    background:#e68900;
+}
+
+#message{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+    min-height:30px;
+}
+
+#count{
+    margin-top:10px;
+    color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎯 猜數字遊戲</h1>
+
+    <p>我已經想好 1 ~ 100 的數字！</p>
+
+    <input type="number" id="guessInput" placeholder="輸入數字 (1~100)" min="1" max="100">
+
+    <div>
+        <button id="guessBtn" onclick="checkGuess()">猜看看</button>
+        <button id="restartBtn" onclick="restartGame()">重新開始</button>
+    </div>
+
+    <div id="message">開始猜吧！</div>
+    <div id="count">猜測次數：0</div>
+</div>
+
+<script>
+/* =====================
+   🎯 猜數字遊戲
+===================== */
+
+let answer = Math.floor(Math.random() * 100) + 1;
+let count = 0;
+
+const input = document.getElementById("guessInput");
+const message = document.getElementById("message");
+const countText = document.getElementById("count");
+
+function checkGuess(){
+
+    let guess = Number(input.value);
+
+    if(!guess || guess < 1 || guess > 100){
+        message.textContent = "⚠️ 請輸入 1~100";
+        message.style.color = "red";
+        return;
+    }
+
+    count++;
+    countText.textContent = `猜測次數：${count}`;
+
+    if(guess > answer){
+        message.textContent = "📉 太大了！";
+        message.style.color = "#ff5722";
+    }
+    else if(guess < answer){
+        message.textContent = "📈 太小了！";
+        message.style.color = "#2196f3";
+    }
+    else{
+        message.textContent = `🎉 恭喜答對！答案是 ${answer}`;
+        message.style.color = "green";
+    }
+
+    input.value = "";
+    input.focus();
+}
+
+function restartGame(){
+
+    answer = Math.floor(Math.random() * 100) + 1;
+    count = 0;
+
+    message.textContent = "開始猜吧！";
+    message.style.color = "black";
+    countText.textContent = "猜測次數：0";
+
+    input.value = "";
+    input.focus();
+}
+</script>
+
+</body>
+</html>

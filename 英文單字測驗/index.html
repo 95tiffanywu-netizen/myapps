@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>英文單字測驗</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Microsoft JhengHei",sans-serif;
+    background:linear-gradient(135deg,#a1c4fd,#c2e9fb);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    width:360px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+#question{
+    font-size:20px;
+    margin:20px 0;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    font-size:16px;
+    border-radius:8px;
+    border:2px solid #ccc;
+    text-align:center;
+}
+
+button{
+    margin-top:10px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+#submitBtn{
+    background:#4CAF50;
+    color:white;
+}
+
+#submitBtn:hover{
+    background:#45a049;
+}
+
+#nextBtn{
+    background:#ff9800;
+    color:white;
+}
+
+#nextBtn:hover{
+    background:#e68900;
+}
+
+#result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+    min-height:30px;
+}
+
+#score{
+    margin-top:10px;
+    color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📘 英文單字測驗</h1>
+
+    <div id="question">題目載入中...</div>
+
+    <input type="text" id="answerInput" placeholder="輸入中文意思">
+
+    <div>
+        <button id="submitBtn" onclick="checkAnswer()">提交答案</button>
+        <button id="nextBtn" onclick="nextQuestion()">下一題</button>
+    </div>
+
+    <div id="result"></div>
+    <div id="score">分數：0</div>
+</div>
+
+<script>
+/* =========================
+   📘 單字題庫
+========================= */
+
+const quiz = [
+    { word: "apple", answer: "蘋果" },
+    { word: "banana", answer: "香蕉" },
+    { word: "dog", answer: "狗" },
+    { word: "cat", answer: "貓" },
+    { word: "book", answer: "書" },
+    { word: "water", answer: "水" },
+    { word: "school", answer: "學校" },
+    { word: "car", answer: "汽車" }
+];
+
+let index = 0;
+let score = 0;
+
+const question = document.getElementById("question");
+const input = document.getElementById("answerInput");
+const result = document.getElementById("result");
+const scoreText = document.getElementById("score");
+
+/* 初始化 */
+loadQuestion();
+
+function loadQuestion(){
+    question.textContent = `請寫出：「${quiz[index].word}」的中文意思`;
+    input.value = "";
+    result.textContent = "";
+}
+
+/* 提交答案 */
+function checkAnswer(){
+
+    let userAnswer = input.value.trim();
+
+    if(userAnswer === ""){
+        result.textContent = "⚠️ 請輸入答案";
+        result.style.color = "red";
+        return;
+    }
+
+    if(userAnswer === quiz[index].answer){
+        result.textContent = "✔ 正確！";
+        result.style.color = "green";
+        score++;
+    }else{
+        result.textContent = `✘ 錯誤！正確答案是 ${quiz[index].answer}`;
+        result.style.color = "red";
+    }
+
+    scoreText.textContent = `分數：${score}`;
+}
+
+/* 下一題 */
+function nextQuestion(){
+
+    index++;
+
+    if(index >= quiz.length){
+        question.textContent = "🎉 測驗完成！";
+        result.textContent = `你的總分：${score} / ${quiz.length}`;
+        input.style.display = "none";
+        return;
+    }
+
+    loadQuestion();
+}
+</script>
+
+</body>
+</html>
